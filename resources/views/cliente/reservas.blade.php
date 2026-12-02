@@ -1,4 +1,4 @@
-@extends('layouts.App')
+@extends('layouts.app')
 
 @section('title', 'Mis Reservas | Retro Menú')
 

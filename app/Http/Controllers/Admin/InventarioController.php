@@ -200,7 +200,7 @@ class InventarioController extends Controller
     {
         $request->validate([
             'nombre'           => 'required|string|max:255',
-            'categoria_id'     => 'required|exists:categoria_productos,id',
+            'categoria_id'     => 'required|exists:categorias_productos,id',
             'precio'           => 'required|numeric|min:0',
             'unidad'           => 'nullable|string|max:50',
             'cantidad'         => 'required|integer|min:0',

@@ -64,10 +64,12 @@ class ProductoController extends Controller
 
         // Categorías activas que tienen al menos un producto en menú
         $categorias = CategoriaProducto::where('estado', true)
+            ->whereHas('productos', function ($q) {
+                $q->where('estado', true);
+            })
             ->withCount(['productos' => function ($q) {
                 $q->where('estado', true);
             }])
-            ->having('productos_count', '>', 0)
             ->orderBy('nombre')
             ->get();
 

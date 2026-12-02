@@ -256,7 +256,7 @@
                                 <div class="flex items-center gap-3">
                                     <div class="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center shrink-0 text-gray-400 overflow-hidden">
                                         @if($producto->imagen)
-                                            <img src="{{ asset('storage/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="w-full h-full object-cover">
+                                            <img src="{{ str_starts_with($producto->imagen, 'http') || str_starts_with($producto->imagen, '/') ? $producto->imagen : asset('storage/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="w-full h-full object-cover">
                                         @else
                                             <i class="fas fa-utensils text-xs"></i>
                                         @endif
